@@ -79,14 +79,6 @@ function ai_search_search_block_log_menu() {
     'file' => 'ai_search_search_block_log.admin.inc',
   ];
 
-  // Score callback for AJAX
-  $items['admin/reports/ai/search-block-log/score'] = [
-    'title' => 'Score Log Entry',
-    'page callback' => 'ai_search_search_block_log_score_callback',
-    'access arguments' => ['access content'],
-    'type' => MENU_CALLBACK,
-  ];
-
   return $items;
 }
 
@@ -168,17 +160,6 @@ function template_preprocess_ai_search_search_block_log(&$variables) {
 }
 
 /**
- * Implements hook_form_alter().
- */
-function ai_search_search_block_log_form_alter(&$form, &$form_state, $form_id) {
-  // Attach logging JavaScript to the search form
-  if ($form_id === 'ai_search_search_block_form') {
-    $module_path = backdrop_get_path('module', 'ai_search_search_block_log');
-    $form['#attached']['js'][] = $module_path . '/js/ai_search_search_block_log.js';
-  }
-}
-
-/**
  * Start a new log entry.
  *
  * @param string $block_id
@@ -240,28 +221,6 @@ function ai_search_search_block_log_get_helper() {
   }
 
   return $helper;
-}
-
-/**
- * Callback for scoring log entries via AJAX.
- */
-function ai_search_search_block_log_score_callback() {
-  $log_id = isset($_POST['log_id']) ? (int) $_POST['log_id'] : 0;
-  $score = isset($_POST['score']) ? (int) $_POST['score'] : 0;
-
-  if (!$log_id || !$score) {
-    backdrop_json_output(['error' => 'Invalid parameters']);
-    return;
-  }
-
-  // Update the log entry with the score
-  $helper = ai_search_search_block_log_get_helper();
-  $helper->update($log_id, ['score' => $score]);
-
-  backdrop_json_output([
-    'success' => TRUE,
-    'response' => t('Thank you for your feedback!'),
-  ]);
 }
 
 /**

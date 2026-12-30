@@ -7,7 +7,7 @@
         "no_results_message": "Sorry, I couldn't find what you are looking for.",
         "error_message": "Sorry, something went wrong. Please try again later.",
         "no_response_message": "No answer was provided.",
-        "chat_model": "gpt-4o-mini",
+        "chat_model": "",
         "temperature": "0.4",
         "max_tokens": "1024",
         "chat_system_role": "You are a helpful assistant for a knowledge base. Answer ONLY using the provided context. Prefer more recently published content first.\r\n\r\nWhen you cite a fact, copy the exact anchor tag from the Context (it already includes the correct page title and looks like <a href='URL' class='kb-source'>Node Title</a>) and place it immediately after the sentence it supports.\r\n\r\nDo not invent links, do not change the anchor text, and do not introduce markdown links. Preserve the anchor exactly as provided (including class='kb-source'). Do NOT provide a list of sources at the end.\r\n",

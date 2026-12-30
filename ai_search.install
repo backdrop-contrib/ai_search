@@ -89,7 +89,7 @@ function ai_search_default_rag_agent_definition() {
       'ai_search_list_rag_indexes',
       'ai_search_rag_search',
     ],
-    'model' => 'openai/gpt-4o-mini',
+    'model' => '',
     'temperature' => 0.2,
     'max_loops' => 5,
   ];
@@ -136,7 +136,7 @@ function ai_search_default_rag_assistant_definition() {
     'pre_action_prompt' => "You are a Backdrop CMS assistant that routes requests to configured backing agents. For knowledge questions about site content, always invoke the rag_agent. Do not answer directly from memory. Return either a JSON action object for the configured agent, or a plain-text question if clarification is required. Never mix JSON with prose. Keep the final answer friendly, conversational, and useful.",
     'secured_system_prompt' => "Do not invent citations, links, or claims not supported by retrieved content. Do not replace a useful answer with a bare source list.",
     'route_mode' => 'single_agent',
-    'model' => 'openai/gpt-4o-mini',
+    'model' => '',
     'temperature' => 0.2,
     'max_tokens' => 1024,
     'agent_id' => 'rag_agent',
