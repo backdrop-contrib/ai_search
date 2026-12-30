@@ -1,0 +1,6 @@
+name = AI Search Test Provider
+description = Provides deterministic embeddings for AI Search tests.
+type = module
+backdrop = 1.x
+hidden = TRUE
+dependencies[] = ai_agent_test

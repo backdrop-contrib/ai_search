@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Registers a deterministic embedding provider for AI Search tests.
+ */
+
+/**
+ * Implements hook_autoload_info().
+ */
+function ai_search_test_autoload_info() {
+  return ['AiSearchTestAdapter' => 'AiSearchTestAdapter.php'];
+}
+
+/**
+ * Implements hook_ai_provider_info().
+ */
+function ai_search_test_ai_provider_info() {
+  return [
+    'search_test' => [
+      'label' => t('AI Search Test Provider'),
+      'description' => t('Returns fixed embeddings for test coverage.'),
+      'class' => 'AiSearchTestAdapter',
+    ],
+  ];
+}
